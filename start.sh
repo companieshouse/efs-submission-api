@@ -1,15 +1,15 @@
 #!/bin/bash
 #
-# Start script for efs-submission-api
+# Start script for document-upload-filing-api
 
 APP_DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
 
 if [[ -z "${MESOS_SLAVE_PID}" ]]; then
     source ~/.chs_env/private_env
     source ~/.chs_env/global_env
-    source ~/.chs_env/efs-submission-api/env
+    source ~/.chs_env/document-upload-filing-api/env
 
-    PORT="${EFS_SUBMISSION_API_PORT}"
+    PORT="${DOCUMENT_UPLOAD_FILING_API_PORT}"
 else
     PORT="$1"
     CONFIG_URL="$2"
@@ -27,4 +27,4 @@ else
     source "${APP_DIR}/app_env"
 fi
 
-exec java ${JAVA_MEM_ARGS} -jar -Dserver.port="${PORT}" "${APP_DIR}/efs-submission-api.jar"
+exec java ${JAVA_MEM_ARGS} -jar -Dserver.port="${PORT}" "${APP_DIR}/document-upload-filing-api.jar"

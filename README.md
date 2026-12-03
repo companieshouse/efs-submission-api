@@ -1,8 +1,10 @@
-# efs-submission-api
+# document-upload-filing-api
 
 The Emergency Filing Service API is responsible for handling and processing EFS applications submitted by users.
 
-API users (including [efs-submission-web](https://github.com/companieshouse/efs-submission-web)) interact with efs-submission-api by sending HTTP requests containing JSON to service endpoints. Service endpoints available in efs-submission-api as well as their expected request and response models are outlined in the [Swagger specification file](spec/swagger.json). 
+API users (including [efs-submission-web](https://github.com/companieshouse/efs-submission-web)) interact with document-upload-filing-api by sending HTTP requests containing JSON to service endpoints. Service endpoints available in document-upload-filing-api as well as their expected request and response models are outlined in the [Swagger specification file](spec/swagger.json). 
+
+> **NOTE** This service was forked from [efs-submission-api](https://github.com/companieshouse/efs-submission-api). The API base path intentionally remains `/efs-submission-api` so that existing clients are unaffected.
 
 The service integrates with a number of internal and external systems. This includes [FES](https://github.com/companieshouse/fes-control), [chs-notification-api](https://github.com/companieshouse/chs-notification-api) (via Kafka) and [efs-document-processor](https://github.com/companieshouse/efs-document-processor) (via AWS SQS) to notify applicants and internal users if/when an application has been submitted, converted, accepted or rejected.
 
@@ -13,7 +15,7 @@ See this document for details and how to implement a change: [Upload a Document 
 Requirements
 ------------
 
-To build efs-submission-api, you will need:
+To build document-upload-filing-api, you will need:
 * [Git](https://git-scm.com/downloads)
 * [Java](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
 * [Maven](https://maven.apache.org/download.cgi)
@@ -21,7 +23,7 @@ To build efs-submission-api, you will need:
 * [Apache Kafka](https://kafka.apache.org/)
 * Internal Companies House core services
 
-You will also need a REST client (e.g. Postman or cURL) if you want to interact with any efs-submission-api service endpoints.
+You will also need a REST client (e.g. Postman or cURL) if you want to interact with any document-upload-filing-api service endpoints.
 
 Certain endpoints (e.g. POST /efs-submission-api/events/submit-files-to-fes) will not work correctly unless the relevant environment variables are configured. 
 
@@ -44,9 +46,9 @@ Certain endpoints (e.g. POST /efs-submission-api/events/submit-files-to-fes) wil
 
 Configuration
 -------------
-System properties for efs-submission-api are defined in `application.properties`. These are normally configured per environment.
+System properties for document-upload-filing-api are defined in `application.properties`. These are normally configured per environment.
 
-Certain form types will be sent by efs-submission-api to FES while other form types will be emailed to the relevant org unit. Properties relevant to either scenario are labelled accordingly.
+Certain form types will be sent by document-upload-filing-api to FES while other form types will be emailed to the relevant org unit. Properties relevant to either scenario are labelled accordingly.
 
 | Variable                                     | Description                                                                                                                                 | Example                                        |Mandatory (always, email, FES, local)|
 ----------------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------|--------|
@@ -71,11 +73,11 @@ Certain form types will be sent by efs-submission-api to FES while other form ty
  EMAIL_SCHEMA_URI                             |                                                                                                                                             | http://example.com                             |always
  INTERNAL_REG_FUNC_EMAIL                      | The email address that will be used for registry power forms                                                                                | test_user@testing.com                          |always
  INTERNAL_CHANGE_CONSTITUTION_EMAIL_ADDRESS   | The email address that will be used for change constitution forms                                                                           | test_user@testing.com                          |always
- AWS_REGION                                   | The AWS region that efs-submission-api will use when connecting to AWS services                                                             | aws-region                                     |always
+ AWS_REGION                                   | The AWS region that document-upload-filing-api will use when connecting to AWS services                                                     | aws-region                                     |always
  FILE_BUCKET_NAME                             | The S3 bucket that uploaded PDF files will be stored                                                                                        | s3-bucket-name                                 |email
- AWS_ACCESS_KEY_ID                            | The access key ID of the AWS user that efs-submission-api will use when connecting to AWS                                                | MYAWSACCESSKEYID                               |local
- AWS_SECRET_ACCESS_KEY                        | The secret access key of the AWS user that efs-submission-api will use when connecting to AWS                                            | MYAWSSECRETACCESSKEY                           |local
- EFS_MESSAGE_PARTITION_SIZE                   | The maximum number of messages that efs-submission-api will send to AWS SQS (must be less than 10)                                          | 10                                             |FES
+ AWS_ACCESS_KEY_ID                            | The access key ID of the AWS user that document-upload-filing-api will use when connecting to AWS                                        | MYAWSACCESSKEYID                               |local
+ AWS_SECRET_ACCESS_KEY                        | The secret access key of the AWS user that document-upload-filing-api will use when connecting to AWS                                    | MYAWSSECRETACCESSKEY                           |local
+ EFS_MESSAGE_PARTITION_SIZE                   | The maximum number of messages that document-upload-filing-api will send to AWS SQS (must be less than 10)                                  | 10                                             |FES
  TIFF_BUCKET_NAME                             | The S3 bucket that converted TIFF files will be retrieved from                                                                              | s3-bucket-name                                 |FES
  FES_JDBC_URL                                 | A JDBC URL referring to a FES database                                                                                                      | fes-jdbc-url                                   |FES
  FES_JDBC_DRIVER_CLASS                        | The fully qualified class name of the driver that will be used to connect to FES                                                            | oracle.jdbc.OracleDriver                       |FES
@@ -103,7 +105,7 @@ Planned maintenance format: `d MMM yy HH:mm z|x` where
 
 ## Building the docker image 
 
-    mvn -s settings.xml compile jib:dockerBuild -Dimage=169942020521.dkr.ecr.eu-west-1.amazonaws.com/local/efs-submission-api
+    mvn -s settings.xml compile jib:dockerBuild -Dimage=169942020521.dkr.ecr.eu-west-1.amazonaws.com/local/document-upload-filing-api
 
 ## Running Locally using Docker
 
@@ -117,9 +119,11 @@ Planned maintenance format: `d MMM yy HH:mm z|x` where
 
 Development mode is available for this service in [Docker CHS Development](https://github.com/companieshouse/docker-chs-development).
 
-    ./bin/chs-dev development enable efs-submission-api
+    ./bin/chs-dev development enable document-upload-filing-api
 
-This will clone the efs-submission-api into the repositories folder inside of docker-chs-dev folder. Any changes to the code, or resources will automatically trigger a rebuild and reluanch.
+This will clone the document-upload-filing-api into the repositories folder inside of docker-chs-dev folder. Any changes to the code, or resources will automatically trigger a rebuild and reluanch.
+
+> **NOTE** This requires a `document-upload-filing-api` service to be defined in Docker CHS Development. Until it is added there, development mode is only available for the original `efs-submission-api` service.
 
 #### Reference Data
 
@@ -147,7 +151,7 @@ Application specific attributes | Value                                | Descrip
 :---------|:-----------------------------------------------------------------------------|:-----------
 **ECS Cluster**        |filing-maintain                                      | ECS cluster (stack) the service belongs to
 **Load balancer**      |{env}-chs-internalapi                                         | The load balancer that sits in front of the service
-**Concourse pipeline**     |[Pipeline link](https://ci-platform.companieshouse.gov.uk/teams/team-development/pipelines/efs-submission-api) <br> [Pipeline code](HTTPS://GITHUB.COM/COMPANIESHOUSE/CI-PIPELINES/BLOB/MASTER/PIPELINES/SSPLATFORM/TEAM-DEVELOPMENT/EFS-SUBMISSION-API)                                  | Concourse pipeline link in shared services
+**Concourse pipeline**     |[Pipeline link](https://ci-platform.companieshouse.gov.uk/teams/team-development/pipelines/document-upload-filing-api) <br> [Pipeline code](HTTPS://GITHUB.COM/COMPANIESHOUSE/CI-PIPELINES/BLOB/MASTER/PIPELINES/SSPLATFORM/TEAM-DEVELOPMENT/DOCUMENT-UPLOAD-FILING-API)                                  | Concourse pipeline link in shared services
 
 
 ### Contributing

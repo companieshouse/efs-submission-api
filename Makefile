@@ -1,4 +1,4 @@
-artifact_name       := efs-submission-api
+artifact_name       := document-upload-filing-api
 version             := unversioned
 
 .PHONY: clean

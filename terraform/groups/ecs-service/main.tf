@@ -55,7 +55,7 @@ module "ecs-service" {
 
   # Docker container details
   container_port    = local.container_port
-  container_version = var.efs_submission_api_version
+  container_version = var.document_upload_filing_api_version
   docker_registry   = var.docker_registry
   docker_repo       = local.docker_repo
 

@@ -130,9 +130,9 @@ variable "cloudwatch_alarms_enabled" {
 # ------------------------------------------------------------------------------
 # Service environment variable configs
 # ------------------------------------------------------------------------------
-variable "efs_submission_api_version" {
+variable "document_upload_filing_api_version" {
   type        = string
-  description = "The version of the efs-submission-api container to run."
+  description = "The version of the document-upload-filing-api container to run."
 }
 
 variable "eric_version" {
