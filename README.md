@@ -4,7 +4,7 @@ The Emergency Filing Service API is responsible for handling and processing EFS 
 
 API users (including [efs-submission-web](https://github.com/companieshouse/efs-submission-web)) interact with document-upload-filing-api by sending HTTP requests containing JSON to service endpoints. Service endpoints available in document-upload-filing-api as well as their expected request and response models are outlined in the [Swagger specification file](spec/swagger.json). 
 
-> **NOTE** This service was forked from [efs-submission-api](https://github.com/companieshouse/efs-submission-api). The API base path intentionally remains `/efs-submission-api` so that existing clients are unaffected.
+> **NOTE** This service was forked from [efs-submission-api](https://github.com/companieshouse/efs-submission-api). Its API base path is `/document-upload-filing-api`; existing clients and scheduled callers must be updated because the previous path is no longer supported.
 
 The service integrates with a number of internal and external systems. This includes [FES](https://github.com/companieshouse/fes-control), [chs-notification-api](https://github.com/companieshouse/chs-notification-api) (via Kafka) and [efs-document-processor](https://github.com/companieshouse/efs-document-processor) (via AWS SQS) to notify applicants and internal users if/when an application has been submitted, converted, accepted or rejected.
 
@@ -25,7 +25,7 @@ To build document-upload-filing-api, you will need:
 
 You will also need a REST client (e.g. Postman or cURL) if you want to interact with any document-upload-filing-api service endpoints.
 
-Certain endpoints (e.g. POST /efs-submission-api/events/submit-files-to-fes) will not work correctly unless the relevant environment variables are configured. 
+Certain endpoints (e.g. POST /document-upload-filing-api/events/submit-files-to-fes) will not work correctly unless the relevant environment variables are configured.
 
 ## Building and Running Locally
 
@@ -33,7 +33,7 @@ Certain endpoints (e.g. POST /efs-submission-api/events/submit-files-to-fes) wil
 1. Configure project environment variables where necessary (see below).
 1. Ensure dependent Companies House services are running within the Companies House developer environment
 1. Start the service in the CHS developer environment
-1. Send a GET request using your REST client to /efs-submission-api/healthcheck. The response should be 200 OK with status=UP.
+1. Send a GET request using your REST client to /document-upload-filing-api/healthcheck. The response should be 200 OK with status=UP.
 1. A database named `efs_submissions` and the following collections are required:
 
 |Collection name         |Description|Data|
@@ -62,10 +62,10 @@ Certain form types will be sent by document-upload-filing-api to FES while other
  MANAGEMENT_ENDPOINTS_ENABLED_BY_DEFAULT      |                                                                                                                                             | false                                          |always
  MANAGEMENT_ENDPOINT_HEALTH_ENABLED           |                                                                                                                                             | true                                           |always
  MANAGEMENT_ENDPOINTS_WEB_PATH_MAPPING_HEALTH |                                                                                                                                             | healthcheck                                    |always
- MANAGEMENT_ENDPOINTS_WEB_BASE_PATH           |                                                                                                                                             | /efs-submission-api                            |always
+ MANAGEMENT_ENDPOINTS_WEB_BASE_PATH           |                                                                                                                                             | /document-upload-filing-api                    |always
  LOGGING_LEVEL                                | Log message granularity                                                                                                                     | INFO                                           |always
  REQUEST_LOGGING_LEVEL                        | Request log message granularity                                                                                                             | WARN                                           |always
- EFS_MAX_QUEUE_MESSAGES                       | Maximum number of submissions that will be retrieved by /efs-submission-api/queue-files                                                     | 50                                             |FES
+ EFS_MAX_QUEUE_MESSAGES                       | Maximum number of submissions that will be retrieved by /document-upload-filing-api/events/queue-files                                      | 50                                             |FES
  AWS_SQS_QUEUE_URL                            | URL of a FIFO SQS queue that file conversion requests will be published to                                                                  | http://example.com                             |FES
  KAFKA_CONFIG_RETRIES                         |                                                                                                                                             | 5                                              |always
  KAFKA_CONFIG_IS_ROUND_ROBIN                  |                                                                                                                                             | true                                           |always

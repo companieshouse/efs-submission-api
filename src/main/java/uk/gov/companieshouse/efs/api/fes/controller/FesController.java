@@ -39,7 +39,7 @@ public class FesController {
      * @param result    bindingResult
      * @return          ResponseEntity&lt;SubmissionResponseApi&gt;
      */
-    @PostMapping(value = "/efs-submission-api/fes/submissions/{barcode}/complete", produces = {"application/json"},
+    @PostMapping(value = "/document-upload-filing-api/fes/submissions/{barcode}/complete", produces = {"application/json"},
             consumes = {"application/json"})
     public ResponseEntity<SubmissionResponseApi> updateSubmissionStatusByBarcode(@PathVariable final String barcode,
             @RequestBody @Valid final StatusApi status, final BindingResult result) {

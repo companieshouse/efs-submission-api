@@ -16,7 +16,7 @@ public class HandleDelayedSubmissionsController {
         this.eventService = eventService;
     }
 
-    @PostMapping(value = "/efs-submission-api/events/handle-delayed-submissions")
+    @PostMapping(value = "/document-upload-filing-api/events/handle-delayed-submissions")
     public ResponseEntity<Void> handleDelayedSubmissions(
         @RequestParam(value = "service", required = false)
             DelayedSubmissionHandlerContext.ServiceLevel serviceLevel) {

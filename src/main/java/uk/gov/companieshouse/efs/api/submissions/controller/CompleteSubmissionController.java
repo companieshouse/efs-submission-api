@@ -13,7 +13,7 @@ import uk.gov.companieshouse.efs.api.submissions.service.exception.SubmissionNot
 import uk.gov.companieshouse.efs.api.submissions.validator.exception.SubmissionValidationException;
 
 @RestController
-@RequestMapping("/efs-submission-api/submission/{id}")
+@RequestMapping("/document-upload-filing-api/submission/{id}")
 public class CompleteSubmissionController {
 
     private SubmissionService service;

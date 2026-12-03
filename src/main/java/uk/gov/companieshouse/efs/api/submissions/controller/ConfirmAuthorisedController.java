@@ -19,7 +19,7 @@ import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 
 @RestController
-@RequestMapping("/efs-submission-api/submission/{id}/confirmAuthorised")
+@RequestMapping("/document-upload-filing-api/submission/{id}/confirmAuthorised")
 public class ConfirmAuthorisedController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("efs-submission-api");

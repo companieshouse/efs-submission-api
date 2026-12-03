@@ -21,7 +21,7 @@ public class SubmissionPollingController {
      *
      * @return  ResponseEntity&lt;Void&gt;
      */
-    @PostMapping(value = "/efs-submission-api/events/queue-files", produces = {"application/json"},
+    @PostMapping(value = "/document-upload-filing-api/events/queue-files", produces = {"application/json"},
             consumes = {"application/json"})
     public ResponseEntity<Void> queueFiles() {
         this.eventService.processFiles();

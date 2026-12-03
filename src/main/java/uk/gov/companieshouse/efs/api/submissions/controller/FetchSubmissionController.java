@@ -15,7 +15,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/efs-submission-api/submission/{id}")
+@RequestMapping("/document-upload-filing-api/submission/{id}")
 public class FetchSubmissionController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("efs-submission-api");

@@ -9,8 +9,8 @@ locals {
   docker_repo                = "document-upload-filing-api"
   kms_alias                  = "alias/${var.aws_profile}/environment-services-kms"
   lb_listener_rule_priority  = 38
-  lb_listener_paths          = ["/efs-submission-api/*", "/efs-submission-api/submissions/new", "/efs-submission-api/events", "/efs-submission-api/events*"]
-  healthcheck_path           = "/efs-submission-api/healthcheck" # healthcheck path for document-upload-filing-api
+  lb_listener_paths          = ["/document-upload-filing-api/*", "/document-upload-filing-api/submissions/new", "/document-upload-filing-api/events", "/document-upload-filing-api/events*"]
+  healthcheck_path           = "/document-upload-filing-api/healthcheck" # healthcheck path for document-upload-filing-api
   healthcheck_matcher        = "200"
   vpc_name                   = local.stack_secrets["vpc_name"]
   payments_reports_bucket    = local.stack_secrets["payments_reports_bucket_name"]
