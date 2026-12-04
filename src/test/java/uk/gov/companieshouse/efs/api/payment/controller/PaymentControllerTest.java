@@ -52,7 +52,7 @@ import uk.gov.companieshouse.logging.Logger;
 class PaymentControllerTest {
     private static final String SUB_ID = "1234567890";
     private static final String COMPANY_NUMBER = "00000000";
-    private static final String PAYMENT_REQUEST_URL = "http://localhost:9999/efs-submission-api/submission";
+    private static final String PAYMENT_REQUEST_URL = "http://localhost:9999/document-upload-filing-api/submission";
     public static final String NOFORM = "NOFORM";
     public static final String NOCHARGE = "NOCHARGE";
     public static final String FORM = "FORM";
@@ -282,7 +282,7 @@ class PaymentControllerTest {
         when(submissionService.readSubmission(SUB_ID)).thenReturn(submission);
         when(formTemplateService.getFormTemplate(CHARGED)).thenReturn(formTemplate);
         when(paymentTemplateService.getPaymentTemplate(CHARGES, START_TIMESTAMP)).thenReturn(Optional.of(paymentTemplate));
-        when(request.getRequestURL()).thenReturn(new StringBuffer("http://localhost:9999/efs-submission-api/submission{"));
+        when(request.getRequestURL()).thenReturn(new StringBuffer("http://localhost:9999/document-upload-filing-api/submission{"));
 
         //when
         final ResponseEntity<PaymentTemplate> response = paymentController.getPaymentDetails(SUB_ID, request);

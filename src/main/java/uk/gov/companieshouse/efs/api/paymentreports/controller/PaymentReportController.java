@@ -4,7 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-@RequestMapping("efs-submission-api/payment-reports")
+@RequestMapping("/document-upload-filing-api/payment-reports")
 public interface PaymentReportController {
 
     @PostMapping("/finance")

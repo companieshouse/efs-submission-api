@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 import uk.gov.companieshouse.efs.api.events.service.EventService;
 
 @RestController
-@RequestMapping("/efs-submission-api/events")
+@RequestMapping("/document-upload-filing-api/events")
 public class SubmitToFesController {
 
     private EventService eventService;

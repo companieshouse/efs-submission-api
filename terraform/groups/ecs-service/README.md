@@ -56,7 +56,7 @@
 | <a name="input_cloudwatch_alarms_enabled"></a> [cloudwatch\_alarms\_enabled](#input\_cloudwatch\_alarms\_enabled) | Whether to create a standard set of cloudwatch alarms for the service.  Requires an SNS topic to have already been created for the stack. | `bool` | `true` | no |
 | <a name="input_desired_task_count"></a> [desired\_task\_count](#input\_desired\_task\_count) | The desired ECS task count for this service | `number` | `1` | no |
 | <a name="input_docker_registry"></a> [docker\_registry](#input\_docker\_registry) | The FQDN of the Docker registry. | `string` | n/a | yes |
-| <a name="input_efs_submission_api_version"></a> [efs\_submission\_api\_version](#input\_efs\_submission\_api\_version) | The version of the efs-submission-api container to run. | `string` | n/a | yes |
+| <a name="input_document_upload_filing_api_version"></a> [document\_upload\_filing\_api\_version](#input\_document\_upload\_filing\_api\_version) | The version of the document-upload-filing-api container to run. | `string` | n/a | yes |
 | <a name="input_environment"></a> [environment](#input\_environment) | The environment name, defined in envrionments vars. | `string` | n/a | yes |
 | <a name="input_eric_cpus"></a> [eric\_cpus](#input\_eric\_cpus) | The required cpu resource for eric. 1024 here is 1 vCPU | `number` | `256` | no |
 | <a name="input_eric_memory"></a> [eric\_memory](#input\_eric\_memory) | The required memory for eric | `number` | `512` | no |

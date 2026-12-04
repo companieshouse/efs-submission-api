@@ -26,7 +26,7 @@ import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 
 @RestController
-@RequestMapping("/efs-submission-api/submission/{id}/files")
+@RequestMapping("/document-upload-filing-api/submission/{id}/files")
 public class FileController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("efs-submission-api");

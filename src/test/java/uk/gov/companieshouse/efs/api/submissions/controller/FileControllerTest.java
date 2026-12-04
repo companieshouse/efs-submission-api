@@ -35,7 +35,7 @@ import uk.gov.companieshouse.efs.api.submissions.service.exception.SubmissionNot
 class FileControllerTest {
 
     private static final String SUBMISSION_ID = "SUB-001";
-    private static final String ENDPOINT = "/efs-submission-api/submission/{id}/files";
+    private static final String ENDPOINT = "/document-upload-filing-api/submission/{id}/files";
     private static final String FORM_TYPE = "CC01";
 
     @Mock

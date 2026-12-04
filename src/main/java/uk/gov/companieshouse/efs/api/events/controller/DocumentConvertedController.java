@@ -34,7 +34,7 @@ public class DocumentConvertedController {
      * @param request                   the request
      * @return                          ResponseEntity&lt;Void&gt;
      */
-    @PostMapping(value = "/efs-submission-api/events/submissions/{submission_id}/files/{file_id}", produces = {"application/json"},
+    @PostMapping(value = "/document-upload-filing-api/events/submissions/{submission_id}/files/{file_id}", produces = {"application/json"},
             consumes = {"application/json"})
     public ResponseEntity<Void> updateFileConversionStatus(@PathVariable("submission_id") String submissionId,
                                                            @PathVariable("file_id") String fileId,

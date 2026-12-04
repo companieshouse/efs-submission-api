@@ -31,7 +31,7 @@ import uk.gov.companieshouse.logging.Logger;
 @RestController
 @ConditionalOnProperty(prefix = "feature", name = "testing-fees", havingValue = "true")
 @ResponseStatus(HttpStatus.OK)
-@RequestMapping("/efs-submission-api/payment-templates")
+@RequestMapping("/document-upload-filing-api/payment-templates")
 public class PaymentFeatureTestingFeesController {
     private static final LocalDateTime CHARGE_TIMESTAMP = LocalDateTime.parse("2019-01-08T00:00:00");
     private final Logger logger;

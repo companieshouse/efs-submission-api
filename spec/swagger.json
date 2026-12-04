@@ -5,7 +5,7 @@
     "description": "Emergency Filing Service API specification",
     "version": "0.2.4"
   },
-  "basePath": "/efs-submissions-api",
+  "basePath": "/document-upload-filing-api",
   "schemes": [
     "https"
   ],

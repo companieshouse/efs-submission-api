@@ -34,7 +34,7 @@ import uk.gov.companieshouse.logging.LoggerFactory;
  * before the form type update is applied.</p>
  */
 @RestController
-@RequestMapping("/efs-submission-api/submission/{id}/form")
+@RequestMapping("/document-upload-filing-api/submission/{id}/form")
 public class ConfirmFormTypeController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("efs-submission-api");

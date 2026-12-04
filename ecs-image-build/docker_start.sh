@@ -1,7 +1,7 @@
 #!/bin/bash
 
-# Start script for efs-submission-api
+# Start script for document-upload-filing-api
 
 
 PORT=8080
-exec java -jar -Dserver.port="${PORT}" "efs-submission-api.jar"
+exec java -jar -Dserver.port="${PORT}" "document-upload-filing-api.jar"

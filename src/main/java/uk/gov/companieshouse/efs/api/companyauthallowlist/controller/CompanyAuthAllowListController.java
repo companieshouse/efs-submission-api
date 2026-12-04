@@ -15,7 +15,7 @@ import uk.gov.companieshouse.logging.Logger;
  */
 @RestController
 @ResponseStatus(HttpStatus.OK)
-@RequestMapping("/efs-submission-api")
+@RequestMapping("/document-upload-filing-api")
 public class CompanyAuthAllowListController {
 
     private final Logger logger;

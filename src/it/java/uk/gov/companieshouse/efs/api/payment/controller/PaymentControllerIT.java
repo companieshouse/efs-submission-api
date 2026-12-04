@@ -57,7 +57,7 @@ class PaymentControllerIT {
     private static final String SUB_ID = "1234567890";
     private static final String COMPANY_NUMBER = "00000000";
     private static final String PAYMENT_URL_TEMPLATE =
-            "/efs-submission-api/submission/{id}/payment";
+            "/document-upload-filing-api/submission/{id}/payment";
     @Autowired
     private MockMvc mockMvc;
     @MockitoBean

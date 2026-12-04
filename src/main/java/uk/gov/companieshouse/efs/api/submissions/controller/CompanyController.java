@@ -24,7 +24,7 @@ import uk.gov.companieshouse.logging.LoggerFactory;
  * Add or updates company information on the application.
  */
 @RestController
-@RequestMapping(value = "/efs-submission-api/submission/{id}/company", produces = {"application/json"},
+@RequestMapping(value = "/document-upload-filing-api/submission/{id}/company", produces = {"application/json"},
         consumes = {"application/json"})
 public class CompanyController {
 

@@ -16,7 +16,7 @@ import uk.gov.companieshouse.logging.Logger;
 import uk.gov.companieshouse.logging.LoggerFactory;
 
 @RestController
-@RequestMapping("/efs-submission-api/submission/")
+@RequestMapping("/document-upload-filing-api/submission/")
 public class PendStatusController {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("efs-submission-api");

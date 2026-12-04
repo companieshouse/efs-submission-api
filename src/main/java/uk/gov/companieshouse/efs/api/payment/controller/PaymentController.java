@@ -45,7 +45,7 @@ import uk.gov.companieshouse.efs.api.submissions.service.exception.SubmissionNot
 import uk.gov.companieshouse.logging.Logger;
 
 @RestController
-@RequestMapping("/efs-submission-api/submission/")
+@RequestMapping("/document-upload-filing-api/submission/")
 public class PaymentController {
     private static final ImmutableSet<SubmissionStatus> VALID_STATUSES =
         Sets.immutableEnumSet(SubmissionStatus.OPEN, SubmissionStatus.PAYMENT_REQUIRED);
