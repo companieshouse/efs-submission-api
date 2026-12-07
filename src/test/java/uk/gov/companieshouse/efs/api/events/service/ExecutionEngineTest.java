@@ -1,11 +1,14 @@
 package uk.gov.companieshouse.efs.api.events.service;
 
+import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoMoreInteractions;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.util.Collections;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -35,9 +38,6 @@ class ExecutionEngineTest {
     private SubmissionService submissionService;
 
     @Mock
-    private MessageService messageService;
-
-    @Mock
     private EmailService emailService;
 
     @Mock
@@ -57,7 +57,7 @@ class ExecutionEngineTest {
 
     @BeforeEach
     void setUp() {
-        this.executionEngine = new ExecutionEngine(submissionService, messageService, emailService, s3ClientService, BUCKET_NAME);
+        this.executionEngine = new ExecutionEngine(submissionService, emailService, s3ClientService, BUCKET_NAME);
     }
 
     @Test
@@ -71,7 +71,6 @@ class ExecutionEngineTest {
 
         //then
         verifyNoInteractions(submissionService);
-        verifyNoInteractions(messageService);
         verifyNoInteractions(emailService);
         verifyNoInteractions(s3ClientService);
     }
@@ -89,7 +88,6 @@ class ExecutionEngineTest {
 
         //then
         verifyNoInteractions(submissionService);
-        verifyNoInteractions(messageService);
         verifyNoInteractions(emailService);
         verifyNoInteractions(s3ClientService);
     }
@@ -107,7 +105,6 @@ class ExecutionEngineTest {
         //then
         verify(submissionService).updateSubmissionStatus("123", SubmissionStatus.REJECTED_BY_VIRUS_SCAN);
         verify(emailService).sendInternalFailedAV(new InternalAvFailedEmailModel(submission, Collections.singletonList("infected.pdf")));
-        verifyNoInteractions(messageService);
         verifyNoInteractions(s3ClientService);
     }
 
@@ -115,14 +112,14 @@ class ExecutionEngineTest {
     void testExecutionEngineHandlesFesEnabledForms() {
         // given
         when(decision.getSubmission()).thenReturn(submission);
+        when(submission.getId()).thenReturn("123");
         List<Decision> expectedDecisions = Collections.singletonList(decision);
 
         // when
         executionEngine.execute(Collections.singletonMap(DecisionResult.FES_ENABLED, expectedDecisions));
 
         // then
-        verify(submissionService).updateSubmissionQueued(submission);
-        verify(messageService).queueMessages(expectedDecisions);
+        verifyNoInteractions(submissionService);
         verifyNoInteractions(emailService);
         verifyNoInteractions(s3ClientService);
     }
@@ -145,6 +142,28 @@ class ExecutionEngineTest {
         verify(submissionService).updateSubmissionStatus("123", SubmissionStatus.PROCESSED_BY_EMAIL);
         verify(emailService).sendInternalSubmission(new InternalSubmissionEmailModel(submission, Collections.singletonList(new EmailFileDetails(fileDetails, "http://chs-dev.internal:4001"))));
         verify(s3ClientService).generateFileLink("abc123", MediaType.APPLICATION_PDF_VALUE, BUCKET_NAME);
-        verifyNoInteractions(messageService);
+    }
+
+    @Test
+    void testNonFesFormIsProcessedWhenFesFormIsUnavailable() {
+        Decision nonFesDecision = mock(Decision.class);
+        Submission nonFesSubmission = mock(Submission.class);
+        FormDetails nonFesFormDetails = mock(FormDetails.class);
+        when(decision.getSubmission()).thenReturn(submission);
+        when(submission.getId()).thenReturn("fes-id");
+        when(nonFesDecision.getSubmission()).thenReturn(nonFesSubmission);
+        when(nonFesSubmission.getId()).thenReturn("non-fes-id");
+        when(nonFesSubmission.getFormDetails()).thenReturn(nonFesFormDetails);
+        when(nonFesFormDetails.getFileDetailsList()).thenReturn(Collections.emptyList());
+
+        executionEngine.execute(Map.of(
+            DecisionResult.FES_ENABLED, List.of(decision),
+            DecisionResult.NOT_FES_ENABLED, List.of(nonFesDecision)));
+
+        verify(submissionService).updateSubmissionStatus("non-fes-id", SubmissionStatus.PROCESSED_BY_EMAIL);
+        verify(emailService).sendInternalSubmission(
+            new InternalSubmissionEmailModel(nonFesSubmission, Collections.emptyList()));
+        verifyNoMoreInteractions(submissionService, emailService);
+        verifyNoInteractions(s3ClientService);
     }
 }

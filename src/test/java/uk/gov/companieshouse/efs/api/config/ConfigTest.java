@@ -21,7 +21,6 @@ import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.test.util.ReflectionTestUtils;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
-import software.amazon.awssdk.services.sqs.SqsClient;
 import uk.gov.companieshouse.api.InternalApiClient;
 import uk.gov.companieshouse.efs.api.categorytemplates.service.CategoryTemplateService;
 import uk.gov.companieshouse.efs.api.email.config.ExternalConfirmationEmailConfig;
@@ -104,11 +103,6 @@ class ConfigTest {
     @Test
     void s3Client() {
         assertThat(testConfig.s3Client(), isA(S3Client.class));
-    }
-
-    @Test
-    void sqsClient() {
-        assertThat(testConfig.sqsClient(), isA(SqsClient.class));
     }
 
     @Test

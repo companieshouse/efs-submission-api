@@ -267,10 +267,6 @@
             </exclusions>
         </dependency>
         <dependency>
-            <groupId>software.amazon.awssdk</groupId>
-            <artifactId>sqs</artifactId>
-        </dependency>
-        <dependency>
             <groupId>com.google.guava</groupId>
             <artifactId>guava</artifactId>
             <version>${guava.version}</version>
@@ -287,14 +283,13 @@
             <version>2.22</version>
             <scope>compile</scope>
         </dependency>
-        <!-- update from version in transient dependency of software.amazon.awssdk:sqs -->
+        <!-- Pin HTTP client dependencies -->
         <dependency>
             <groupId>org.apache.httpcomponents.core5</groupId>
             <artifactId>httpcore5</artifactId>
             <version>5.4.3</version>
             <scope>compile</scope>
         </dependency>
-        <!-- update from version in transient dependency of software.amazon.awssdk:sqs -->
         <dependency>
             <groupId>org.apache.httpcomponents.core5</groupId>
             <artifactId>httpcore5-h2</artifactId>
