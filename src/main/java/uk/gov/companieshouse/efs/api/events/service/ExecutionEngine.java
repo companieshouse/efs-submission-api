@@ -24,16 +24,14 @@ public class ExecutionEngine {
 
     private static final Logger LOGGER = LoggerFactory.getLogger("efs-submission-api");
 
-    private SubmissionService submissionService;
-    private MessageService messageService;
-    private EmailService emailService;
-    private S3ClientService s3ClientService;
-    private String fileBucketName;
+    private final SubmissionService submissionService;
+    private final EmailService emailService;
+    private final S3ClientService s3ClientService;
+    private final String fileBucketName;
 
-    public ExecutionEngine(final SubmissionService submissionService, final MessageService messageService, final EmailService emailService, final S3ClientService s3ClientService,
+    public ExecutionEngine(final SubmissionService submissionService, final EmailService emailService, final S3ClientService s3ClientService,
         @Qualifier("fileBucketName") final String fileBucketName) {
         this.submissionService = submissionService;
-        this.messageService = messageService;
         this.emailService = emailService;
         this.s3ClientService = s3ClientService;
         this.fileBucketName = fileBucketName;
@@ -69,10 +67,9 @@ public class ExecutionEngine {
     }
 
     private void handleFesEnabledForms(List<Decision> decisions) {
-        if (!decisions.isEmpty()) {
-            this.messageService.queueMessages(decisions);
-            decisions.forEach(decision -> submissionService.updateSubmissionQueued(decision.getSubmission()));
-        }
+        decisions.forEach(decision -> LOGGER.error(
+            "FES processing is unavailable; submission [%s] remains submitted".formatted(
+                decision.getSubmission().getId())));
     }
 
     private void handleNonFesEnabledForms(List<Decision> decisions) {

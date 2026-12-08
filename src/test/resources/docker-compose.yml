@@ -49,5 +49,5 @@ services:
       - 4572
       - 4576
     environment:
-      SERVICES: s3,sqs
+      SERVICES: s3
       HOSTNAME_EXTERNAL: ${REMOTE_DOCKER_HOSTNAME:-localhost}

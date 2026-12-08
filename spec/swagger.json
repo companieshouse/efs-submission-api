@@ -809,7 +809,7 @@
     },
     "/events/queue-files": {
       "post": {
-        "summary": "Poll for submitted applications. Queue PDFs for FES enabled forms in SQS and change status to PROCESSING. Otherwise email submitted applications and change status to PROCESSED_BY_EMAIL",
+        "summary": "Poll for submitted applications. FES-enabled submissions remain submitted while FES processing is unavailable. Otherwise email submitted applications and change status to PROCESSED_BY_EMAIL",
         "x-operationName": "queuePDFs",
         "tags": [
           "queue PDFs",

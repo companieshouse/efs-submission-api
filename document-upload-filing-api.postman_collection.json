@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "Document Upload Filing API",
+    "description": "Endpoint collection. Configure authentication, request bodies and query parameters for your environment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000" },
+    { "key": "submissionId", "value": "" },
+    { "key": "fileId", "value": "" },
+    { "key": "categoryId", "value": "" },
+    { "key": "barcode", "value": "" },
+    { "key": "emailAddress", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Healthcheck",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/healthcheck" }
+    },
+    {
+      "name": "Maintenance",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/maintenance" }
+    },
+    {
+      "name": "Create submission",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/submissions/new" }
+    },
+    {
+      "name": "Get submission",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}" }
+    },
+    {
+      "name": "Complete submission",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}" }
+    },
+    {
+      "name": "Update company",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/company" }
+    },
+    {
+      "name": "Update form",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/form" }
+    },
+    {
+      "name": "Update files",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/files" }
+    },
+    {
+      "name": "Confirm authorised",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/confirmAuthorised" }
+    },
+    {
+      "name": "Pend submission",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/pend" }
+    },
+    {
+      "name": "Get payment",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/payment" }
+    },
+    {
+      "name": "Update payment",
+      "request": { "method": "PATCH", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/payment" }
+    },
+    {
+      "name": "Update payment session",
+      "request": { "method": "PUT", "url": "{{baseUrl}}/document-upload-filing-api/submission/{{submissionId}}/payment-sessions" }
+    },
+    {
+      "name": "Get payment templates",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/payment-templates" }
+    },
+    {
+      "name": "Test fee",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/payment-templates/test-fee" }
+    },
+    {
+      "name": "Generate finance report",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/payment-reports/finance" }
+    },
+    {
+      "name": "Generate Scotland report",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/payment-reports/scotland" }
+    },
+    {
+      "name": "Get form templates",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/form-templates" }
+    },
+    {
+      "name": "Get form template",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/form-template" }
+    },
+    {
+      "name": "Get category templates",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/category-templates" }
+    },
+    {
+      "name": "Get category template",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/category-template/{{categoryId}}" }
+    },
+    {
+      "name": "Check company authentication allow list",
+      "request": { "method": "GET", "url": "{{baseUrl}}/document-upload-filing-api/company-authentication/allow-list/{{emailAddress}}" }
+    },
+    {
+      "name": "Poll submissions",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{baseUrl}}/document-upload-filing-api/events/queue-files"
+      }
+    },
+    {
+      "name": "Handle delayed submissions",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/events/handle-delayed-submissions" }
+    },
+    {
+      "name": "Update file conversion status",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/events/submissions/{{submissionId}}/files/{{fileId}}" }
+    },
+    {
+      "name": "Submit files to FES",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/events/submit-files-to-fes" }
+    },
+    {
+      "name": "Complete FES submission",
+      "request": { "method": "POST", "url": "{{baseUrl}}/document-upload-filing-api/fes/submissions/{{barcode}}/complete" }
+    }
+  ]
+}

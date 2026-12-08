@@ -6,8 +6,7 @@ API users (including [document-upload-filing-web](https://github.com/companiesho
 
 > **NOTE** This service was forked from [efs-submission-api](https://github.com/companieshouse/efs-submission-api). Its API base path is `/document-upload-filing-api`; existing clients and scheduled callers must be updated because the previous path is no longer supported.
 
-The service integrates with a number of internal and external systems. This includes [FES](https://github.com/companieshouse/fes-control), [chs-notification-api](https://github.com/companieshouse/chs-notification-api) (via Kafka) and [efs-document-processor](https://github.com/companieshouse/efs-document-processor) (via AWS SQS) to notify applicants and internal users if/when an application has been submitted, converted, accepted or rejected.
-
+The service integrates with a number of internal and external systems. This includes [FES](https://github.com/companieshouse/fes-control), [chs-notification-api](https://github.com/companieshouse/chs-notification-api) (via Kafka) 
 ## Fees
 
 See this document for details and how to implement a change: [Upload a Document (EFS) Service - Fees](https://companieshouse.atlassian.net/wiki/spaces/S5/pages/5522260008/Upload+a+Document+EFS+Service+-+Fees).
@@ -65,8 +64,7 @@ Certain form types will be sent by document-upload-filing-api to FES while other
  MANAGEMENT_ENDPOINTS_WEB_BASE_PATH           |                                                                                                                                             | /document-upload-filing-api                    |always
  LOGGING_LEVEL                                | Log message granularity                                                                                                                     | INFO                                           |always
  REQUEST_LOGGING_LEVEL                        | Request log message granularity                                                                                                             | WARN                                           |always
- EFS_MAX_QUEUE_MESSAGES                       | Maximum number of submissions that will be retrieved by /document-upload-filing-api/events/queue-files                                      | 50                                             |FES
- AWS_SQS_QUEUE_URL                            | URL of a FIFO SQS queue that file conversion requests will be published to                                                                  | http://example.com                             |FES
+ EFS_MAX_QUEUE_MESSAGES                       | Maximum number of submissions that will be retrieved by /efs-submission-api/queue-files                                                     | 50                                             |FES
  KAFKA_CONFIG_RETRIES                         |                                                                                                                                             | 5                                              |always
  KAFKA_CONFIG_IS_ROUND_ROBIN                  |                                                                                                                                             | true                                           |always
  KAFKA_CONFIG_ACKS                            |                                                                                                                                             | WAIT_FOR_ALL                                   |always
@@ -77,7 +75,6 @@ Certain form types will be sent by document-upload-filing-api to FES while other
  FILE_BUCKET_NAME                             | The S3 bucket that uploaded PDF files will be stored                                                                                        | s3-bucket-name                                 |email
  AWS_ACCESS_KEY_ID                            | The access key ID of the AWS user that document-upload-filing-api will use when connecting to AWS                                        | MYAWSACCESSKEYID                               |local
  AWS_SECRET_ACCESS_KEY                        | The secret access key of the AWS user that document-upload-filing-api will use when connecting to AWS                                    | MYAWSSECRETACCESSKEY                           |local
- EFS_MESSAGE_PARTITION_SIZE                   | The maximum number of messages that document-upload-filing-api will send to AWS SQS (must be less than 10)                                  | 10                                             |FES
  TIFF_BUCKET_NAME                             | The S3 bucket that converted TIFF files will be retrieved from                                                                              | s3-bucket-name                                 |FES
  FES_JDBC_URL                                 | A JDBC URL referring to a FES database                                                                                                      | fes-jdbc-url                                   |FES
  FES_JDBC_DRIVER_CLASS                        | The fully qualified class name of the driver that will be used to connect to FES                                                            | oracle.jdbc.OracleDriver                       |FES

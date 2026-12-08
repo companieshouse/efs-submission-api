@@ -25,7 +25,6 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 import org.springframework.web.client.RestClient;
 import software.amazon.awssdk.services.s3.S3Client;
 import software.amazon.awssdk.services.s3.presigner.S3Presigner;
-import software.amazon.awssdk.services.sqs.SqsClient;
 import uk.gov.companieshouse.api.InternalApiClient;
 import uk.gov.companieshouse.api.http.ApiKeyHttpClient;
 import uk.gov.companieshouse.efs.api.categorytemplates.service.CategoryTemplateService;
@@ -188,11 +187,6 @@ public class Config {
     @Bean
     Supplier<UUID> uuidSource() {
         return UUID::randomUUID;
-    }
-
-    @Bean
-    SqsClient sqsClient() {
-        return SqsClient.create();
     }
 
     @Bean

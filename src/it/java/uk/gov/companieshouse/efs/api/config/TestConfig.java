@@ -7,24 +7,11 @@ import org.springframework.context.annotation.Primary;
 import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
-import software.amazon.awssdk.services.sqs.SqsClient;
 
 import java.net.URI;
 
 @Configuration
 public class TestConfig {
-
-    @Bean("testSqsClient")
-    @Primary
-    SqsClient sqsClient(@Value("${sqs.endpoint.override}") String sqsEndpointOverride,
-                        @Value("${aws.region}") String awsRegion) {
-        return SqsClient.builder()
-                .endpointOverride(URI.create(sqsEndpointOverride))
-                .credentialsProvider(DefaultCredentialsProvider.create())
-                .region(Region.of(awsRegion))
-                .build();
-
-    }
 
     @Bean("testS3Client")
     @Primary

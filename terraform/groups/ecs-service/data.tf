@@ -94,18 +94,6 @@ data "aws_iam_policy_document" "task_policy" {
       "${data.aws_s3_bucket.payments_reports_bucket.arn}/${var.environment}/*"
     ]
   }
-
-  statement {
-    sid       = "AllowSQSPush"
-    effect    = "Allow"
-    actions   = [
-      "sqs:SendMessage"
-    ]
-    resources = [
-      data.aws_sqs_queue.efs_doc_processor_queue.arn
-    ]
-  }
-
   statement {
     sid       = "AllowKMSEncryption"
     effect    = "Allow"
@@ -130,8 +118,4 @@ data "aws_s3_bucket" "s3_av_bucket" {
 
 data "aws_s3_bucket" "payments_reports_bucket" {
   bucket = local.payments_reports_bucket
-}
-
-data "aws_sqs_queue" "efs_doc_processor_queue" {
-  name = "efs-document-processor-${var.environment}-queue.fifo"
 }
