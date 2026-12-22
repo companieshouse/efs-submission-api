@@ -1,21 +1,21 @@
-provider "aws" {
-  region = var.aws_region
-}
-
 terraform {
-  backend "s3" {
-  }
+
   required_version = ">= 1.3, < 2.0"
   required_providers {
     aws = {
       source  = "hashicorp/aws"
-      version = ">= 6.0, < 7.0"
+      version = "6.75.0"
     }
     vault = {
       source  = "hashicorp/vault"
-      version = ">= 5.0, < 6.0"
+      version = "5.14.0"
     }
   }
+    backend "s3" {}
+}
+
+provider "aws" {
+  region = var.aws_region
 }
 
 module "secrets" {
